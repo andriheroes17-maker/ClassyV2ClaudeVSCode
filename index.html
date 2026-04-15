@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialPulse — Agency Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2L24 8V20L14 26L4 20V8L14 2Z" fill="url(#logoGrad)"/>
+          <path d="M14 8L19 11V17L14 20L9 17V11L14 8Z" fill="rgba(255,255,255,0.3)"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="4" y1="2" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a78bfa"/>
+              <stop offset="100%" stop-color="#60a5fa"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">Classy Visual</span>
+        <span class="logo-sub">Social Media Management Dashboard</span>
+      </div>
+    </div>
+
+    <div class="client-pill">
+      <div class="client-avatar">GC</div>
+      <div class="client-info">
+        <span class="client-name">Griya Cita</span>
+        <span class="client-plan">Pro Package</span>
+      </div>
+      <div class="client-status"></div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="11" y="2" width="7" height="7" rx="1.5" fill="currentColor" opacity=".5"/><rect x="2" y="11" width="7" height="7" rx="1.5" fill="currentColor" opacity=".5"/><rect x="11" y="11" width="7" height="7" rx="1.5" fill="currentColor" opacity=".5"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-item" data-page="content" onclick="navigateTo('content')">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="2" rx="1" fill="currentColor"/><rect x="3" y="9" width="10" height="2" rx="1" fill="currentColor"/><rect x="3" y="14" width="12" height="2" rx="1" fill="currentColor"/></svg>
+        <span>Content Progress</span>
+        <span class="nav-badge">12</span>
+      </a>
+      <a class="nav-item" data-page="preview" onclick="navigateTo('preview')">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 7l5 3-5 3V7z" fill="currentColor"/></svg>
+        <span>Preview & Revision</span>
+        <span class="nav-badge pending">3</span>
+      </a>
+      <a class="nav-item" data-page="strategy" onclick="navigateTo('strategy')">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.4 5 5.6.8-4 3.9.9 5.5L10 14.7l-4.9 2.5.9-5.5L2 7.8l5.6-.8L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span>Strategy</span>
+      </a>
+      <div class="nav-section-label">Analytics</div>
+      <a class="nav-item" data-page="insights" onclick="navigateTo('insights')">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><path d="M2 14l4-4 4 2 4-6 4 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Social Insights</span>
+      </a>
+      <a class="nav-item" data-page="ads" onclick="navigateTo('ads')">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><rect x="2" y="12" width="4" height="6" rx="1" fill="currentColor" opacity=".5"/><rect x="8" y="8" width="4" height="10" rx="1" fill="currentColor" opacity=".7"/><rect x="14" y="4" width="4" height="14" rx="1" fill="currentColor"/></svg>
+        <span>Ads Performance</span>
+      </a>
+      <a class="nav-item" data-page="reports" onclick="navigateTo('reports')">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><rect x="4" y="2" width="12" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 7h6M7 10h4M7 13h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <span>Reports</span>
+      </a>
+      <a class="nav-item" data-page="contentplan" onclick="navigateTo('contentplan')">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 8h16" stroke="currentColor" stroke-width="1.2"/><path d="M6 2v4M14 2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Content Plan</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-item">
+        <div class="footer-avatar">AR</div>
+        <div class="footer-info">
+          <span class="footer-name">Andri Nasution</span>
+          <span class="footer-role">Account Manager</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main" id="main-content">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="page-title" id="page-title">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <svg viewBox="0 0 16 16" fill="none" width="14" height="14"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 10.5L13 13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <input type="text" placeholder="Cari konten, laporan...">
+        </div>
+        <button class="icon-btn notif-btn" onclick="showToast('Tidak ada notifikasi baru','info')">
+          <svg viewBox="0 0 20 20" fill="none" width="18" height="18"><path d="M10 2a6 6 0 016 6v3l1.5 2.5h-15L4 11V8a6 6 0 016-6z" stroke="currentColor" stroke-width="1.5"/><path d="M8 15.5a2 2 0 004 0" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <div class="refresh-btn" id="refresh-btn" onclick="triggerRefresh()">
+          <svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M17 10a7 7 0 11-2-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 3v4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Refresh</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- === PAGE: DASHBOARD === -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <h1 class="page-h1">Selamat datang kembali, Arinda 👋</h1>
+          <p class="page-sub">Berikut ringkasan performa konten & iklan hari ini</p>
+        </div>
+        <div class="date-badge" id="current-date"></div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="cards-grid">
+        <div class="summary-card" style="--card-accent: #a78bfa">
+          <div class="card-icon" style="background: rgba(167,139,250,0.15)">
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><rect x="2" y="3" width="16" height="13" rx="2" stroke="#a78bfa" stroke-width="1.5"/><path d="M6 7h8M6 10h5" stroke="#a78bfa" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </div>
+          <div class="card-body">
+            <span class="card-label">Total Konten Planned</span>
+            <span class="card-value" data-target="48">0</span>
+          </div>
+          <div class="card-trend up">+8 bulan ini</div>
+        </div>
+
+        <div class="summary-card" style="--card-accent: #34d399">
+          <div class="card-icon" style="background: rgba(52,211,153,0.15)">
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10l4 4 8-8" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="card-body">
+            <span class="card-label">Content Published</span>
+            <span class="card-value" data-target="31">0</span>
+          </div>
+          <div class="card-trend up">+5 minggu ini</div>
+        </div>
+
+        <div class="summary-card" style="--card-accent: #f59e0b">
+          <div class="card-icon" style="background: rgba(245,158,11,0.15)">
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><circle cx="10" cy="10" r="7" stroke="#f59e0b" stroke-width="1.5"/><path d="M10 6v4l3 2" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="card-body">
+            <span class="card-label">In Progress</span>
+            <span class="card-value" data-target="12">0</span>
+          </div>
+          <div class="card-trend neutral">Sedang dikerjakan</div>
+        </div>
+
+        <div class="summary-card" style="--card-accent: #60a5fa">
+          <div class="card-icon" style="background: rgba(96,165,250,0.15)">
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M3 10h14M3 5h14M3 15h8" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="card-body">
+            <span class="card-label">Ads Campaign</span>
+            <span class="card-value" style="font-size:1.4rem">Active</span>
+          </div>
+          <div class="card-trend up">4 kampanye berjalan</div>
+        </div>
+      </div>
+
+      <!-- Chart + Package -->
+      <div class="split-section">
+        <div class="glass-card chart-card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Total Insight</h3>
+              <p class="card-desc">Engagement & Reach Jan – Des 2024</p>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-dot" style="background:#a78bfa"></span><span>Reach</span>
+              <span class="legend-dot" style="background:#60a5fa"></span><span>Engagement</span>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="insightChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card package-card">
+          <div class="card-header">
+            <h3 class="card-title">Social Growth Package</h3>
+            <span class="badge-pro">Pro</span>
+          </div>
+          <div class="package-list">
+            <div class="package-item">
+              <div class="pkg-header">
+                <span class="pkg-name">Design Feed</span>
+                <span class="pkg-count">8 / 12</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="--pct: 66%; --col: #a78bfa"></div>
+              </div>
+              <span class="pkg-status approved">Approved</span>
+            </div>
+            <div class="package-item">
+              <div class="pkg-header">
+                <span class="pkg-name">Video Reels</span>
+                <span class="pkg-count">3 / 8</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="--pct: 37%; --col: #f59e0b"></div>
+              </div>
+              <span class="pkg-status pending">Pending</span>
+            </div>
+            <div class="package-item">
+              <div class="pkg-header">
+                <span class="pkg-name">Design Story</span>
+                <span class="pkg-count">10 / 16</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="--pct: 62%; --col: #60a5fa"></div>
+              </div>
+              <span class="pkg-status approved">Approved</span>
+            </div>
+          </div>
+
+          <div class="card-divider"></div>
+          <h4 class="recent-title">Recent Activity</h4>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-icon" style="background:rgba(167,139,250,0.2)">✏️</div>
+              <div class="activity-text">
+                <span class="activity-main">Feed baru diunggah ke Canva</span>
+                <span class="activity-time">2 menit lalu</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background:rgba(52,211,153,0.2)">✅</div>
+              <div class="activity-text">
+                <span class="activity-main">Konten minggu 3 disetujui</span>
+                <span class="activity-time">1 jam lalu</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background:rgba(245,158,11,0.2)">📊</div>
+              <div class="activity-text">
+                <span class="activity-main">Laporan Oktober digenerate</span>
+                <span class="activity-time">3 jam lalu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === PAGE: CONTENT PROGRESS === -->
+    <section class="page" id="page-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-h1">Content Progress</h1>
+          <p class="page-sub">Kelola dan pantau semua konten aktif</p>
+        </div>
+      </div>
+      <div class="submenu-tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'content','all')">All Content</button>
+        <button class="tab-btn" onclick="switchTab(this,'content','scheduled')">Scheduled</button>
+        <button class="tab-btn" onclick="switchTab(this,'content','inprogress')">In Progress</button>
+        <button class="tab-btn" onclick="switchTab(this,'content','completed')">Completed</button>
+      </div>
+      <div class="glass-card" style="margin-top:1.5rem">
+        <div class="table-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 10.5L13 13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            <input type="text" placeholder="Cari konten..." oninput="filterTable(this.value)">
+          </div>
+          <select class="filter-select" onchange="filterStatus(this.value)">
+            <option value="all">Semua Status</option>
+            <option value="scheduled">Scheduled</option>
+            <option value="inprogress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="content-table">
+            <thead>
+              <tr>
+                <th>Judul Konten</th>
+                <th>Tipe</th>
+                <th>Platform</th>
+                <th>Jadwal Post</th>
+                <th>Progress</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="content-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- === PAGE: PREVIEW & REVISION === -->
+    <section class="page" id="page-preview">
+      <div class="page-header">
+        <div><h1 class="page-h1">Preview & Revision</h1><p class="page-sub">Review dan setujui konten sebelum dipublish</p></div>
+      </div>
+      <div class="submenu-tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'preview','waiting')">Waiting Approval</button>
+        <button class="tab-btn" onclick="switchTab(this,'preview','revisions')">Revisions</button>
+        <button class="tab-btn" onclick="switchTab(this,'preview','approved')">Approved</button>
+      </div>
+      <div class="preview-grid" id="preview-grid"></div>
+    </section>
+
+    <!-- === PAGE: STRATEGY === -->
+    <section class="page" id="page-strategy">
+      <div class="page-header">
+        <div><h1 class="page-h1">Strategy</h1><p class="page-sub">Rencanakan strategi konten bulanan</p></div>
+        <button class="btn-primary" onclick="showToast('Rencana disimpan!','success')">Simpan Rencana</button>
+      </div>
+      <div class="submenu-tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'strategy','monthly')">Monthly Plan</button>
+        <button class="tab-btn" onclick="switchTab(this,'strategy','campaign')">Campaign Ideas</button>
+        <button class="tab-btn" onclick="switchTab(this,'strategy','audience')">Target Audience</button>
+      </div>
+      <div class="strategy-grid">
+        <div class="glass-card strategy-card">
+          <h3 class="card-title">Rencana Bulanan — April 2025</h3>
+          <div class="strategy-items" id="strategy-list"></div>
+          <button class="add-strategy-btn" onclick="addStrategyItem()">+ Tambah Poin Strategi</button>
+        </div>
+        <div class="glass-card strategy-card">
+          <h3 class="card-title">Catatan Campaign</h3>
+          <textarea class="strategy-notes" placeholder="Tuliskan ide campaign, target, dan catatan khusus di sini...">Fokus pada konten edukasi tentang produk batik premium. Target audiens: perempuan 25-40 tahun, pendapatan menengah atas. Gunakan visual aesthetic earthy tone.</textarea>
+          <div class="audience-tags">
+            <h4 style="color:var(--text-muted);font-size:.85rem;margin-bottom:.75rem;font-weight:400">Target Audience</h4>
+            <div class="tag-list">
+              <span class="audience-tag">Wanita 25-40</span>
+              <span class="audience-tag">Fashion Enthusiast</span>
+              <span class="audience-tag">Jakarta & Surabaya</span>
+              <span class="audience-tag">Instagram & TikTok</span>
+              <span class="audience-tag add-tag" onclick="showToast('Fitur segera hadir!','info')">+ Tambah</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === PAGE: SOCIAL INSIGHTS === -->
+    <section class="page" id="page-insights">
+      <div class="page-header">
+        <div><h1 class="page-h1">Social Insights</h1><p class="page-sub">Analitik mendalam performa sosial media</p></div>
+      </div>
+      <div class="submenu-tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'insights','engagement')">Engagement</button>
+        <button class="tab-btn" onclick="switchTab(this,'insights','reach')">Reach</button>
+        <button class="tab-btn" onclick="switchTab(this,'insights','followers')">Followers Growth</button>
+      </div>
+      <div class="cards-grid" style="margin-top:1.5rem">
+        <div class="summary-card" style="--card-accent:#a78bfa"><div class="card-icon" style="background:rgba(167,139,250,.15)"><svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M10 12a4 4 0 100-8 4 4 0 000 8z" fill="#a78bfa" opacity=".6"/><path d="M3 18c0-3.314 3.134-6 7-6s7 2.686 7 6" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="card-body"><span class="card-label">Total Followers</span><span class="card-value" data-target="24680">0</span></div><div class="card-trend up">+12.4% bulan ini</div></div>
+        <div class="summary-card" style="--card-accent:#60a5fa"><div class="card-icon" style="background:rgba(96,165,250,.15)"><svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M2 14l4-4 4 2 4-6 4 3" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="card-body"><span class="card-label">Avg Engagement Rate</span><span class="card-value" data-target="8" data-suffix="%">0</span></div><div class="card-trend up">+2.1% vs bulan lalu</div></div>
+        <div class="summary-card" style="--card-accent:#34d399"><div class="card-icon" style="background:rgba(52,211,153,.15)"><svg viewBox="0 0 20 20" fill="none" width="20" height="20"><circle cx="10" cy="6" r="3" stroke="#34d399" stroke-width="1.5"/><path d="M3 17c0-3 3-5 7-5s7 2 7 5" stroke="#34d399" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="card-body"><span class="card-label">Total Reach</span><span class="card-value" data-target="142000">0</span></div><div class="card-trend up">+31% bulan ini</div></div>
+        <div class="summary-card" style="--card-accent:#f59e0b"><div class="card-icon" style="background:rgba(245,158,11,.15)"><svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M10 2l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z" stroke="#f59e0b" stroke-width="1.3"/></svg></div><div class="card-body"><span class="card-label">Impressions</span><span class="card-value" data-target="387000">0</span></div><div class="card-trend up">Top post: 42K</div></div>
+      </div>
+      <div class="glass-card" style="margin-top:1.5rem">
+        <div class="card-header"><h3 class="card-title">Pertumbuhan Followers</h3><div class="chart-legend"><span class="legend-dot" style="background:#a78bfa"></span><span>Instagram</span><span class="legend-dot" style="background:#60a5fa"></span><span>TikTok</span></div></div>
+        <div class="chart-container"><canvas id="followersChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- === PAGE: ADS PERFORMANCE === -->
+    <section class="page" id="page-ads">
+      <div class="page-header">
+        <div><h1 class="page-h1">Ads Performance</h1><p class="page-sub">Monitor performa iklan & budget secara real-time</p></div>
+        <button class="btn-primary" onclick="showToast('Laporan iklan diekspor!','success')">Export Data</button>
+      </div>
+      <div class="submenu-tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'ads','campaigns')">Campaign List</button>
+        <button class="tab-btn" onclick="switchTab(this,'ads','budget')">Budget Tracking</button>
+        <button class="tab-btn" onclick="switchTab(this,'ads','conversion')">Conversion Data</button>
+      </div>
+      <div class="ads-grid" id="ads-grid" style="margin-top:1.5rem"></div>
+      <div class="glass-card" style="margin-top:1.5rem">
+        <div class="card-header"><h3 class="card-title">ROAS & Budget Overview</h3></div>
+        <div class="chart-container"><canvas id="adsChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- === PAGE: REPORTS === -->
+    <section class="page" id="page-reports">
+      <div class="page-header">
+        <div><h1 class="page-h1">Reports</h1><p class="page-sub">Generate dan ekspor laporan klien</p></div>
+        <button class="btn-primary" onclick="generateReport()">Generate Report</button>
+      </div>
+      <div class="submenu-tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'reports','monthly')">Monthly Report</button>
+        <button class="tab-btn" onclick="switchTab(this,'reports','export')">Export PDF</button>
+        <button class="tab-btn" onclick="switchTab(this,'reports','summary')">Client Summary</button>
+      </div>
+      <div class="reports-grid">
+        <div class="glass-card report-card">
+          <div class="report-header">
+            <div class="report-icon">📊</div>
+            <div>
+              <h4 class="report-title">Laporan Bulanan — Maret 2025</h4>
+              <span class="report-date">Dibuat 1 April 2025</span>
+            </div>
+          </div>
+          <div class="report-stats">
+            <div class="report-stat"><span class="rs-val">31</span><span class="rs-label">Konten</span></div>
+            <div class="report-stat"><span class="rs-val">142K</span><span class="rs-label">Reach</span></div>
+            <div class="report-stat"><span class="rs-val">8.2%</span><span class="rs-label">Engagement</span></div>
+          </div>
+          <div class="report-actions">
+            <button class="btn-ghost" onclick="showToast('Preview laporan terbuka','info')">Preview</button>
+            <button class="btn-primary" onclick="showToast('PDF sedang diunduh...','success')">Download PDF</button>
+          </div>
+        </div>
+        <div class="glass-card report-card">
+          <div class="report-header"><div class="report-icon">📈</div><div><h4 class="report-title">Laporan Bulanan — Februari 2025</h4><span class="report-date">Dibuat 1 Maret 2025</span></div></div>
+          <div class="report-stats"><div class="report-stat"><span class="rs-val">28</span><span class="rs-label">Konten</span></div><div class="report-stat"><span class="rs-val">98K</span><span class="rs-label">Reach</span></div><div class="report-stat"><span class="rs-val">7.1%</span><span class="rs-label">Engagement</span></div></div>
+          <div class="report-actions"><button class="btn-ghost" onclick="showToast('Preview laporan terbuka','info')">Preview</button><button class="btn-primary" onclick="showToast('PDF sedang diunduh...','success')">Download PDF</button></div>
+        </div>
+        <div class="glass-card report-card">
+          <div class="report-header"><div class="report-icon">📋</div><div><h4 class="report-title">Client Summary Q1 2025</h4><span class="report-date">Kuartal Pertama</span></div></div>
+          <div class="report-stats"><div class="report-stat"><span class="rs-val">87</span><span class="rs-label">Total Konten</span></div><div class="report-stat"><span class="rs-val">324K</span><span class="rs-label">Total Reach</span></div><div class="report-stat"><span class="rs-val">4.2x</span><span class="rs-label">ROAS</span></div></div>
+          <div class="report-actions"><button class="btn-ghost" onclick="showToast('Preview laporan terbuka','info')">Preview</button><button class="btn-primary" onclick="showToast('PDF sedang diunduh...','success')">Download PDF</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === PAGE: CONTENT PLAN === -->
+    <section class="page" id="page-contentplan">
+      <div class="page-header">
+        <div><h1 class="page-h1">Content Plan</h1><p class="page-sub">Kalender posting & upload konten</p></div>
+        <button class="btn-primary" onclick="showToast('Upload konten berhasil!','success')">Upload Konten</button>
+      </div>
+      <div class="submenu-tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'contentplan','calendar')">Calendar View</button>
+        <button class="tab-btn" onclick="switchTab(this,'contentplan','upload')">Upload Content</button>
+        <button class="tab-btn" onclick="switchTab(this,'contentplan','ideas')">Content Ideas</button>
+      </div>
+      <div class="glass-card" style="margin-top:1.5rem">
+        <div class="calendar-header">
+          <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
+          <h3 class="cal-title" id="cal-title"></h3>
+          <button class="cal-nav" onclick="changeMonth(1)">›</button>
+        </div>
+        <div class="calendar-days-header">
+          <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loading-overlay">
+  <div class="loading-spinner"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
